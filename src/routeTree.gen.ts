@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as CareRouteImport } from './routes/care'
 import { Route as LoginRouteImport } from './routes/login'
+import { Route as ApiAuthStatusRouteImport } from './routes/api/auth-status'
 import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
 
 const IndexRoute = IndexRouteImport.update({
@@ -29,6 +30,11 @@ const LoginRoute = LoginRouteImport.update({
   path: '/login',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiAuthStatusRoute = ApiAuthStatusRouteImport.update({
+  id: '/api/auth-status',
+  path: '/api/auth-status',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
   id: '/api/auth/$',
   path: '/api/auth/$',
@@ -39,12 +45,14 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/care': typeof CareRoute
   '/login': typeof LoginRoute
+  '/api/auth-status': typeof ApiAuthStatusRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/care': typeof CareRoute
   '/login': typeof LoginRoute
+  '/api/auth-status': typeof ApiAuthStatusRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
 }
 export interface FileRoutesById {
@@ -52,20 +60,22 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/care': typeof CareRoute
   '/login': typeof LoginRoute
+  '/api/auth-status': typeof ApiAuthStatusRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/care' | '/login' | '/api/auth/$'
+  fullPaths: '/' | '/care' | '/login' | '/api/auth-status' | '/api/auth/$'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/care' | '/login' | '/api/auth/$'
-  id: '__root__' | '/' | '/care' | '/login' | '/api/auth/$'
+  to: '/' | '/care' | '/login' | '/api/auth-status' | '/api/auth/$'
+  id: '__root__' | '/' | '/care' | '/login' | '/api/auth-status' | '/api/auth/$'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   CareRoute: typeof CareRoute
   LoginRoute: typeof LoginRoute
+  ApiAuthStatusRoute: typeof ApiAuthStatusRoute
   ApiAuthSplatRoute: typeof ApiAuthSplatRoute
 }
 
@@ -92,6 +102,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LoginRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/auth-status': {
+      id: '/api/auth-status'
+      path: '/api/auth-status'
+      fullPath: '/api/auth-status'
+      preLoaderRoute: typeof ApiAuthStatusRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/auth/$': {
       id: '/api/auth/$'
       path: '/api/auth/$'
@@ -106,6 +123,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   CareRoute: CareRoute,
   LoginRoute: LoginRoute,
+  ApiAuthStatusRoute: ApiAuthStatusRoute,
   ApiAuthSplatRoute: ApiAuthSplatRoute,
 }
 export const routeTree = rootRouteImport

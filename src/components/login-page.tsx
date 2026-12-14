@@ -1,10 +1,24 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ArrowLeft, ArrowRight, Check, Code2, LoaderCircle, LockKeyhole, Sparkles } from "lucide-react";
 import { authEnabled, GROK_PROVIDERS, signIn } from "@/lib/auth/client";
 
 export function LoginPage() {
   const [activeProvider, setActiveProvider] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [authReady, setAuthReady] = useState<boolean | null>(null);
+
+  useEffect(() => {
+    let active = true;
+    if (!authEnabled) {
+      setAuthReady(false);
+      return () => { active = false; };
+    }
+    void fetch("/api/auth-status", { cache: "no-store" })
+      .then(async (response) => response.ok ? await response.json() as { enabled?: boolean } : { enabled: false })
+      .then((status) => { if (active) setAuthReady(status.enabled === true); })
+      .catch(() => { if (active) setAuthReady(false); });
+    return () => { active = false; };
+  }, []);
 
   async function continueWith(providerId: string) {
     setActiveProvider(providerId);
@@ -33,11 +47,11 @@ export function LoginPage() {
       </section>
       <section className="login-panel" aria-labelledby="login-title">
         <div className="login-panel-inner"><div className="login-mobile-brand"><span className="kiln-symbol"><Code2 size={16}/></span> esper<span>.</span></div><div className="login-panel-eyebrow">WELCOME TO ESPER</div><h2 id="login-title">Let’s get you<br/>back to <em>building.</em></h2><p className="login-panel-copy">Sign in to continue to your workspace.</p>
-          {authEnabled ? <div className="login-provider-list">{GROK_PROVIDERS.map((provider) => <button className={`login-provider login-provider-${provider.idp}`} key={provider.providerId} type="button" disabled={activeProvider !== null} onClick={() => void continueWith(provider.providerId)}>{activeProvider === provider.providerId ? <LoaderCircle size={18} className="login-spinner"/> : provider.idp === "google" ? <GoogleMark/> : <XMark/>}<span>{activeProvider === provider.providerId ? "Connecting…" : `Continue with ${provider.label}`}</span><ArrowRight size={15} className="login-provider-arrow"/></button>)}</div> : <p className="login-error" role="status">Sign-in isn’t enabled on this deployment yet. You can still use the compiler without an account.</p>}
+          {authReady === null ? <p className="login-panel-copy" role="status">Checking sign-in…</p> : authReady ? <div className="login-provider-list">{GROK_PROVIDERS.map((provider) => <button className={`login-provider login-provider-${provider.idp}`} key={provider.providerId} type="button" disabled={activeProvider !== null} onClick={() => void continueWith(provider.providerId)}>{activeProvider === provider.providerId ? <LoaderCircle size={18} className="login-spinner"/> : provider.idp === "google" ? <GoogleMark/> : <XMark/>}<span>{activeProvider === provider.providerId ? "Connecting…" : `Continue with ${provider.label}`}</span><ArrowRight size={15} className="login-provider-arrow"/></button>)}</div> : <p className="login-error" role="status">Sign-in isn’t configured for this deployment yet. You can still use the compiler without an account.</p>}
           {error && <p className="login-error" role="alert">{error}</p>}
-          {authEnabled && <p className="login-new-here">New to Esper? No problem — your account is created when you continue.</p>}
+          {authReady && <p className="login-new-here">New to Esper? No problem — your account is created when you continue.</p>}
           <div className="login-divider"><span/>A LITTLE ROOM TO THINK<span/></div>
-          {authEnabled && <p className="login-fineprint">By continuing, you’ll be redirected to your selected provider to finish signing in.</p>}
+          {authReady && <p className="login-fineprint">By continuing, you’ll be redirected to your selected provider to finish signing in.</p>}
           <a className="login-browse" href="/#languages">Explore without signing in <ArrowRight size={14}/></a>
         </div>
       </section>
