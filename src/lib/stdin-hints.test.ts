@@ -4,6 +4,7 @@ import { likelyReadsStdin, missingStandardInputHint, stdinFailureHint } from "./
 
 test("recognizes common interactive input in Java and other catalog languages", () => {
   assert.equal(likelyReadsStdin("java", "Scanner scanner = new Scanner(System.in); scanner.nextLine();"), true);
+  assert.equal(likelyReadsStdin("java", "float b = sc.nextFloat(); int a = sc.nextInt(); double c = sc.nextDouble();"), true);
   assert.equal(likelyReadsStdin("python", "name = input()"), true);
   assert.equal(likelyReadsStdin("cpp", "std::cin >> value;"), true);
   assert.equal(likelyReadsStdin("javascript", "const answer = readLine();"), true);
@@ -22,4 +23,16 @@ test("prevents Java Scanner runs that are guaranteed to fail with empty input", 
   assert.match(missingStandardInputHint("java", source, "") ?? "", /nextFloat\(\).*nextInt\(\).*one per line/i);
   assert.equal(missingStandardInputHint("java", source, "2.5\n3"), null);
   assert.equal(missingStandardInputHint("java", "System.out.println(\"hi\");", ""), null);
+});
+
+test("recognizes the exact Java Scanner pattern from the reported failure", () => {
+  const source = `Scanner sc = new Scanner(System.in);
+float b = sc.nextFloat();
+int a = sc.nextInt();
+double c = sc.nextDouble();
+long d = sc.nextLong();
+char ch = sc.next().charAt(0);
+String s = sc.next();`;
+  assert.equal(likelyReadsStdin("java", source), true);
+  assert.match(missingStandardInputHint("java", source, "") ?? "", /nextFloat\(\).*nextInt\(\).*nextDouble\(\).*nextLong\(\).*next\(\).*one per line/i);
 });

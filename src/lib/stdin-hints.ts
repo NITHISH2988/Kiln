@@ -1,5 +1,5 @@
 const stdinPatterns: Record<string, RegExp> = {
-  java: /\b(?:\.next(?:Line|Int|Float|Double|Long|Short|Byte|Boolean)?\s*\(|System\.in|readLine\s*\()/,
+  java: /(?:\.next(?:Line|Int|Float|Double|Long|Short|Byte|Boolean)?\s*\(|\bSystem\.in\b|\breadLine\s*\()/,
   c: /\b(?:scanf\s*\(|getchar\s*\(|fgets\s*\(|getchar\s*\()/,
   cpp: /\b(?:cin\s*>>|getline\s*\(|scanf\s*\(|std::cin\b)/,
   csharp: /\b(?:Console\.Read(?:Line)?\s*\()/,
