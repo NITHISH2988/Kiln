@@ -4,6 +4,8 @@ Esper is a browser-based coding workspace with a 33-language catalog, a focused
 editor, standard input, and program output beside the source. Rust keeps its
 dedicated Rust Playground workflow for formatting, Clippy, tests, and assembly.
 
+**Try Esper:** [esper.in](https://www.esper.in)
+
 ## Execution model
 
 - JavaScript runs in a browser Web Worker. TypeScript is transpiled on demand
