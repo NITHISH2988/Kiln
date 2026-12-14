@@ -14,7 +14,7 @@ test("recognizes common interactive input in Java and other catalog languages", 
 test("explains end-of-input errors only when stdin is empty", () => {
   const source = "new Scanner(System.in).nextLine();";
   assert.match(stdinFailureHint("java", source, "", "NoSuchElementException: No line found") ?? "", /Standard input/);
-  assert.equal(stdinFailureHint("java", source, "hello\n", "NoSuchElementException: No line found"), null);
+  assert.match(stdinFailureHint("java", source, "hello\n", "NoSuchElementException: No line found") ?? "", /more input than it received/i);
   assert.equal(stdinFailureHint("java", source, "", "Compilation failed"), null);
 });
 
@@ -35,4 +35,10 @@ char ch = sc.next().charAt(0);
 String s = sc.next();`;
   assert.equal(likelyReadsStdin("java", source), true);
   assert.match(missingStandardInputHint("java", source, "") ?? "", /nextFloat\(\).*nextInt\(\).*nextDouble\(\).*nextLong\(\).*next\(\).*one per line/i);
+});
+
+test("guides Scanner chat loops to provide messages and the exit word", () => {
+  const source = 'Scanner scanner = new Scanner(System.in); while (true) { String input = scanner.nextLine().toLowerCase().trim(); if (input.equals("bye")) break; }';
+  assert.match(missingStandardInputHint("java", source, "") ?? "", /one message per line.*bye/i);
+  assert.match(stdinFailureHint("java", source, "hello\n", "NoSuchElementException: No line found") ?? "", /finish with bye/i);
 });

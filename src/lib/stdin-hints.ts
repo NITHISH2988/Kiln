@@ -19,6 +19,9 @@ export function likelyReadsStdin(language: string, source: string): boolean {
 
 export function missingStandardInputHint(language: string, source: string, stdin: string): string | null {
   if (stdin.trim() || !likelyReadsStdin(language, source)) return null;
+  if (language === "java" && /while\s*\(\s*true\s*\)/.test(source) && /\.equals\s*\(\s*["']bye["']\s*\)/i.test(source)) {
+    return "This chat loop waits for input on every turn. Add one message per line in Standard input and include bye on its own line to exit.";
+  }
   if (language === "java") {
     const reads = [...source.matchAll(/\.next(Float|Int|Double|Long|Short|Byte|Boolean|Line)?\s*\(/g)]
       .map((match) => `next${match[1] ?? ""}()`);
@@ -30,9 +33,13 @@ export function missingStandardInputHint(language: string, source: string, stdin
 }
 
 export function stdinFailureHint(language: string, source: string, stdin: string, stderr: string): string | null {
-  if (stdin.trim() || !likelyReadsStdin(language, source)) return null;
+  if (!likelyReadsStdin(language, source)) return null;
   const endOfInput = /NoSuchElementException|EOFError|unexpected end of input|end of file|EOF when reading|no line found|failed to read line/i.test(stderr);
-  return endOfInput
-    ? "This program reads from standard input, but the input is empty. Add the expected values in Standard input and run it again."
-    : null;
+  if (!endOfInput) return null;
+  if (language === "java" && /while\s*\(\s*true\s*\)/.test(source) && /\.equals\s*\(\s*["']bye["']\s*\)/i.test(source)) {
+    return "This chat loop reads one line per turn. Add enough messages in Standard input and finish with bye on its own line to exit.";
+  }
+  return stdin.trim()
+    ? "The program asked for more input than it received. Add the remaining values in Standard input, one per line, and run it again."
+    : "This program reads from standard input, but the input box is empty. Add the expected values in Standard input and run it again.";
 }
