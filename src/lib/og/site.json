@@ -1,5 +1,5 @@
 {
-  "title": "Esper | Online Code Compiler",
-  "description": "Write and run code online in 33 programming languages with Esper's focused, syntax-aware coding workspace.",
+  "title": "Esper | Online Code Compiler for 33 Languages",
+  "description": "Run code online in C++, Java, Python, JavaScript, Rust, and 28 more languages. Start from an example, provide input, and see output beside your editor.",
   "card": "custom"
 }

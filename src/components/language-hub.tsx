@@ -102,6 +102,18 @@ export function LanguageHub({ onSelect }: { onSelect: (language: Language) => vo
       {!visible.length && <div className="kiln-empty-search"><Braces size={19}/>Nothing here yet. Try a shorter search.</div>}
       <div className="kiln-catalog-foot"><span><ShieldCheck size={15}/> Each language opens in its own focused workspace.</span><span>33 languages <span className="catalog-separator">·</span> pick one and begin</span></div>
     </section>
+    <section className="home-context" aria-labelledby="home-context-title">
+      <div className="home-context-intro">
+        <p className="language-kicker">A PRACTICAL ONLINE CODE WORKSPACE</p>
+        <h2 id="home-context-title">Write code, run it, and see what happens.</h2>
+        <p>Esper brings 33 programming language workspaces into one browser-based compiler. Choose from Java, Python, C++, JavaScript, Rust, and more, then start with an example you can change.</p>
+      </div>
+      <div className="home-context-grid">
+        <article><h3>Start with runnable examples</h3><p>Each workspace opens with starter code and syntax highlighting, so you can test an idea without setting up a local toolchain first.</p></article>
+        <article><h3>Provide input when a program asks</h3><p>Programs that read from standard input can use the Standard input panel. Add values there before running, then review output and compiler messages beside your code.</p></article>
+        <article><h3>Pick a language and keep exploring</h3><p>Use the language list to move between compiled languages and browser-run JavaScript, TypeScript, and Python workspaces.</p></article>
+      </div>
+    </section>
     <footer className="kiln-home-footer"><a className="kiln-wordmark" href="/" aria-label="Esper home"><span className="kiln-symbol"><Terminal size={15}/></span><span>esper<span>.</span></span></a><span>33 languages. One workspace.</span><a href="/login">Sign in <ArrowUpRight size={13}/></a></footer>
   </main>;
 }

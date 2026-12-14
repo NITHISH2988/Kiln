@@ -279,6 +279,13 @@
 .kiln-home .home-signals b { color: #30283a; font-weight: 500; }
 .kiln-home .home-signals small { color: #756d78; }
 .kiln-home .kiln-language-section { max-width: none; padding: 61px max(24px, calc((100vw - 1240px) / 2)) 73px; border: 0; background: var(--paper-deep); }
+.kiln-home .home-context { max-width: 1240px; margin: 0 auto; padding: 74px 24px 78px; }
+.kiln-home .home-context-intro { max-width: 690px; }
+.kiln-home .home-context-intro h2 { margin: 12px 0; color: #30283a; font: 400 clamp(27px, 3.2vw, 38px)/1.15 "Space Grotesk",sans-serif; letter-spacing: -.04em; }
+.kiln-home .home-context-intro>p:last-child { max-width: 630px; color: #716a76; font-size: 13px; line-height: 1.8; }
+.kiln-home .home-context-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 30px; margin-top: 34px; padding-top: 25px; border-top: 1px solid var(--rule); }
+.kiln-home .home-context-grid h3 { margin: 0 0 8px; color: #352e3d; font-size: 12px; font-weight: 500; }
+.kiln-home .home-context-grid p { max-width: 340px; margin: 0; color: #766f7b; font-size: 11px; line-height: 1.75; }
 .kiln-home .language-kicker { color: #66527f; font-size: 9px; }
 .kiln-home .language-heading h2 { color: #282234; font: 400 clamp(30px, 3vw, 40px)/1.1 "Space Grotesk", sans-serif; letter-spacing: -.045em; }
 .kiln-home .language-heading p { color: #706875; font-size: 12px; }
@@ -303,6 +310,7 @@
 .kiln-home .kiln-home-footer .kiln-symbol { color: #f6f2ff; background: #584276; }
 .kiln-home .kiln-home-footer .kiln-wordmark>span:last-child>span { color: #7055a7; }
 .kiln-home .kiln-home-footer>a:last-child { color: #55406e; }
+@media(max-width:700px) { .kiln-home .home-context { padding: 52px 22px 58px; }.kiln-home .home-context-grid { grid-template-columns: 1fr; gap: 20px; margin-top: 25px; padding-top: 21px; }.kiln-home .home-context-grid p { max-width: 520px; } }
 @media(max-width:900px) {
   .kiln-home .kiln-hero { min-height: 550px; }
   .kiln-home .home-signals { margin-left: 24px; margin-right: 24px; }
