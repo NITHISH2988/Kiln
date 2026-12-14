@@ -1,5 +1,5 @@
 const stdinPatterns: Record<string, RegExp> = {
-  java: /\b(?:Scanner\s*\(|System\.in|BufferedReader\s*\(|readLine\s*\()/,
+  java: /\b(?:\.next(?:Line|Int|Float|Double|Long|Short|Byte|Boolean)?\s*\(|System\.in|readLine\s*\()/,
   c: /\b(?:scanf\s*\(|getchar\s*\(|fgets\s*\(|getchar\s*\()/,
   cpp: /\b(?:cin\s*>>|getline\s*\(|scanf\s*\(|std::cin\b)/,
   csharp: /\b(?:Console\.Read(?:Line)?\s*\()/,
@@ -15,6 +15,18 @@ const stdinPatterns: Record<string, RegExp> = {
 
 export function likelyReadsStdin(language: string, source: string): boolean {
   return stdinPatterns[language]?.test(source) ?? false;
+}
+
+export function missingStandardInputHint(language: string, source: string, stdin: string): string | null {
+  if (stdin.trim() || !likelyReadsStdin(language, source)) return null;
+  if (language === "java") {
+    const reads = [...source.matchAll(/\.next(Float|Int|Double|Long|Short|Byte|Boolean|Line)?\s*\(/g)]
+      .map((match) => `next${match[1] ?? ""}()`);
+    if (reads.length) {
+      return `This Java program expects ${reads.join(", ")}. Enter matching values in Standard input, one per line and in this order, then run again.`;
+    }
+  }
+  return "This code reads from standard input, but the input box is empty. Add the values it expects in Standard input, then run again.";
 }
 
 export function stdinFailureHint(language: string, source: string, stdin: string, stderr: string): string | null {
