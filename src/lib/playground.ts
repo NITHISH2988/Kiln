@@ -156,14 +156,16 @@ async function runLegacyCatalogLanguage(language: z.infer<typeof catalogLanguage
       };
       if (!response.ok) return fail(`Compiler HTTP ${response.status}`, result.compiler_message || "The compiler service rejected the request.");
       const stderr = [result.compiler_output, result.compiler_message, result.program_error, result.program_message].filter(Boolean).join("\n");
-      const success = !result.compiler_error && !result.program_status && !result.signal && result.status === "0";
+      const compileStatus = Number(result.status ?? 0);
+      const programStatus = Number(result.program_status ?? 0);
+      const success = !result.compiler_error && compileStatus === 0 && programStatus === 0 && !result.signal;
       return {
         success,
         exitDetail: `${language} · ${compiler.version}`,
         stdout: cap(result.program_output ?? ""),
         stderr: cap(stderr),
         durationMs: Math.max(1, Math.round(performance.now() - startedAt)),
-        exitCode: success ? 0 : Number(result.program_status || result.status || 1),
+        exitCode: success ? 0 : (Number.isFinite(programStatus) && programStatus !== 0 ? programStatus : Number.isFinite(compileStatus) && compileStatus !== 0 ? compileStatus : 1),
         runner: "wandbox",
       } satisfies PlayResult;
     } catch (error) {

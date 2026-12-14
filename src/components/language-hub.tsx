@@ -90,7 +90,7 @@ export function LanguageHub({ onSelect }: { onSelect: (language: Language) => vo
   }, []);
 
   return <main className="kiln-home">
-    <header className="kiln-nav"><a className="kiln-wordmark" href="/" aria-label="Kiln home"><span className="kiln-symbol"><Terminal size={17} /></span><span>kiln<span>.</span></span></a><nav aria-label="Main navigation"><a href="#languages">Languages</a><a href="#how-it-works">How it works</a></nav><div className="kiln-nav-actions"><a className="signin-link" href="/login">Sign in</a><a className="nav-start" href="#languages">Open a workspace <ArrowUpRight size={14} /></a></div></header>
+    <header className="kiln-nav"><a className="kiln-wordmark" href="/" aria-label="Esper home"><span className="kiln-symbol"><Terminal size={17} /></span><span>esper<span>.</span></span></a><nav aria-label="Main navigation"><a href="#languages">Languages</a><a href="#how-it-works">How it works</a></nav><div className="kiln-nav-actions"><a className="signin-link" href="/login">Sign in</a><a className="nav-start" href="#languages">Open a workspace <ArrowUpRight size={14} /></a></div></header>
     <section className="kiln-hero">
       <div className="hero-grid-glow" aria-hidden="true" />
       <div className="kiln-hero-copy"><div className="hero-eyebrow"><span className="live-dot" /> A PLACE TO TRY THE FIRST VERSION</div><h1>Got an idea?<br /><em>Let’s run it.</em></h1><p>Open a language, change the example, and press Run. The output appears beside your code.</p><div className="hero-actions"><a className="hero-primary" href="#languages">Browse languages <ArrowRight size={16} /></a><a className="hero-secondary" href="#how-it-works">How it works <ArrowDown size={14} /></a></div><div className="hero-trust"><span><Check size={13} /> No setup</span><i /><span><Check size={13} /> Examples included</span></div></div>
@@ -102,6 +102,6 @@ export function LanguageHub({ onSelect }: { onSelect: (language: Language) => vo
       {!visible.length && <div className="kiln-empty-search"><Braces size={19}/>Nothing here yet. Try a shorter search.</div>}
       <div className="kiln-catalog-foot"><span><ShieldCheck size={15}/> Each language opens in its own focused workspace.</span><span>33 languages <span className="catalog-separator">·</span> pick one and begin</span></div>
     </section>
-    <footer className="kiln-home-footer"><a className="kiln-wordmark" href="/" aria-label="Kiln home"><span className="kiln-symbol"><Terminal size={15}/></span><span>kiln<span>.</span></span></a><span>33 languages. One workspace.</span><a href="/login">Sign in <ArrowUpRight size={13}/></a></footer>
+    <footer className="kiln-home-footer"><a className="kiln-wordmark" href="/" aria-label="Esper home"><span className="kiln-symbol"><Terminal size={15}/></span><span>esper<span>.</span></span></a><span>33 languages. One workspace.</span><a href="/login">Sign in <ArrowUpRight size={13}/></a></footer>
   </main>;
 }

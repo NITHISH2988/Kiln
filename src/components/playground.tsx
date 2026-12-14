@@ -220,7 +220,7 @@ export function Playground({ onBack }: { onBack?: () => void }) {
         <div className="flex h-14 w-full items-center justify-between gap-3 px-3 md:contents">
           <div className="flex shrink-0 items-baseline gap-3">
             {onBack && <button className="editor-back" onClick={onBack} aria-label="Back to language picker">← Languages</button>}
-            <h1 className="text-lg font-semibold tracking-tight text-balance">Kiln</h1>
+            <h1 className="text-lg font-semibold tracking-tight text-balance">Esper</h1>
             <p className="hidden text-sm text-muted sm:block">Rust compiler</p>
           </div>
           <div className="md:order-last">

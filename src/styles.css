@@ -73,6 +73,7 @@
 .stdin-panel { border-top: 1px solid #1c2934; background: #0b1117; color: #9daebb; font: 9px "DM Mono",monospace; }
 .stdin-panel summary { display: flex; justify-content: space-between; padding: 9px 14px; cursor: pointer; }
 .stdin-panel summary span { color: #6f8292; }
+.stdin-hint { margin: 0; padding: 0 14px 10px; color: #d9c8ff; font: 10px/1.5 "DM Sans",sans-serif; }
 .stdin-panel textarea { display: block; box-sizing: border-box; width: 100%; min-height: 74px; resize: vertical; padding: 10px 14px; border: 0; border-top: 1px solid #1c2934; outline: 0; color: #c8d5df; background: #0a1016; font: 11px/1.6 "DM Mono",monospace; }
 .result-state.compiling { color: #b7f35b; }
 .result-state.compiling i { width: 6px; height: 6px; border-radius: 50%; background: currentColor; animation: compile-pulse .8s ease-in-out infinite alternate; }

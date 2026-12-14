@@ -157,12 +157,13 @@ export function renderInstallPageHtml(template, { host, url } = {}) {
     .replaceAll("{{APP_URL}}", escapeHtml(stripInstallParams(url)));
 }
 
-export function renderWebManifest(hostHeader) {
-  const name = appNameFromHost(hostHeader);
+export function renderWebManifest(hostHeader, configuredName) {
+  const name = String(configuredName ?? "").trim() || appNameFromHost(hostHeader);
+  const shortName = name.split(/[|—–]/, 1)[0].trim() || name;
   return JSON.stringify(
     {
       name,
-      short_name: name,
+      short_name: shortName,
       id: "/",
       start_url: "/",
       scope: "/",

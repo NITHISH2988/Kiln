@@ -2,18 +2,18 @@ import { createRootRoute, HeadContent, Outlet, Scripts } from "@tanstack/react-r
 import { PreviewHostBridge } from "@/components/preview-host-bridge";
 import appCss from "../styles.css?url";
 
-const APP_NAME = "Kiln";
+const APP_NAME = "Esper";
 
 export const Route = createRootRoute({
   head: () => ({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: `${APP_NAME} — Your ideas, ready to run` },
+      { title: `${APP_NAME} — Online code compiler` },
       {
         name: "description",
         content:
-          "Try a new language, test an idea, and write code in one focused workspace. Kiln brings 33 language toolchains together.",
+          "Write, edit, and run code in 33 programming languages from one focused online compiler. Start instantly in your browser.",
       },
       { name: "theme-color", content: "#090713" },
     ],

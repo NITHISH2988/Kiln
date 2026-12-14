@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { ArrowLeft, ArrowRight, Check, Code2, LoaderCircle, LockKeyhole, Sparkles } from "lucide-react";
-import { GROK_PROVIDERS, signIn } from "@/lib/auth/client";
+import { authEnabled, GROK_PROVIDERS, signIn } from "@/lib/auth/client";
 
 export function LoginPage() {
   const [activeProvider, setActiveProvider] = useState<string | null>(null);
@@ -18,11 +18,11 @@ export function LoginPage() {
   }
 
   return <main className="kiln-login">
-    <a className="login-back" href="/"><ArrowLeft size={15}/> Back to Kiln</a>
+    <a className="login-back" href="/"><ArrowLeft size={15}/> Back to Esper</a>
     <div className="login-layout">
-      <section className="login-showcase" aria-label="Welcome to Kiln">
+      <section className="login-showcase" aria-label="Welcome to Esper">
         <div className="login-visual-glow"/>
-        <a className="kiln-wordmark login-wordmark" href="/" aria-label="Kiln home"><span className="kiln-symbol"><Code2 size={17}/></span><span>kiln<span>.</span></span></a>
+        <a className="kiln-wordmark login-wordmark" href="/" aria-label="Esper home"><span className="kiln-symbol"><Code2 size={17}/></span><span>esper<span>.</span></span></a>
         <div className="login-showcase-content">
           <div className="login-kicker"><Sparkles size={14}/> YOUR NEXT IDEA STARTS HERE</div>
           <h1>A good place<br/>to <em>begin again.</em></h1>
@@ -32,12 +32,12 @@ export function LoginPage() {
         <div className="login-visual-footer"><span><LockKeyhole size={13}/> Your workspace, your pace</span><span>33 languages <i/> one place</span></div>
       </section>
       <section className="login-panel" aria-labelledby="login-title">
-        <div className="login-panel-inner"><div className="login-mobile-brand"><span className="kiln-symbol"><Code2 size={16}/></span> kiln<span>.</span></div><div className="login-panel-eyebrow">WELCOME TO KILN</div><h2 id="login-title">Let’s get you<br/>back to <em>building.</em></h2><p className="login-panel-copy">Sign in to continue to your workspace.</p>
-          <div className="login-provider-list">{GROK_PROVIDERS.map((provider) => <button className={`login-provider login-provider-${provider.idp}`} key={provider.providerId} type="button" disabled={activeProvider !== null} onClick={() => void continueWith(provider.providerId)}>{activeProvider === provider.providerId ? <LoaderCircle size={18} className="login-spinner"/> : provider.idp === "google" ? <GoogleMark/> : <XMark/>}<span>{activeProvider === provider.providerId ? "Connecting…" : `Continue with ${provider.label}`}</span><ArrowRight size={15} className="login-provider-arrow"/></button>)}</div>
+        <div className="login-panel-inner"><div className="login-mobile-brand"><span className="kiln-symbol"><Code2 size={16}/></span> esper<span>.</span></div><div className="login-panel-eyebrow">WELCOME TO ESPER</div><h2 id="login-title">Let’s get you<br/>back to <em>building.</em></h2><p className="login-panel-copy">Sign in to continue to your workspace.</p>
+          {authEnabled ? <div className="login-provider-list">{GROK_PROVIDERS.map((provider) => <button className={`login-provider login-provider-${provider.idp}`} key={provider.providerId} type="button" disabled={activeProvider !== null} onClick={() => void continueWith(provider.providerId)}>{activeProvider === provider.providerId ? <LoaderCircle size={18} className="login-spinner"/> : provider.idp === "google" ? <GoogleMark/> : <XMark/>}<span>{activeProvider === provider.providerId ? "Connecting…" : `Continue with ${provider.label}`}</span><ArrowRight size={15} className="login-provider-arrow"/></button>)}</div> : <p className="login-error" role="status">Sign-in isn’t enabled on this deployment yet. You can still use the compiler without an account.</p>}
           {error && <p className="login-error" role="alert">{error}</p>}
-          <p className="login-new-here">New to Kiln? No problem — your account is created when you continue.</p>
+          {authEnabled && <p className="login-new-here">New to Esper? No problem — your account is created when you continue.</p>}
           <div className="login-divider"><span/>A LITTLE ROOM TO THINK<span/></div>
-          <p className="login-fineprint">By continuing, you’ll be redirected to your selected provider to finish signing in.</p>
+          {authEnabled && <p className="login-fineprint">By continuing, you’ll be redirected to your selected provider to finish signing in.</p>}
           <a className="login-browse" href="/#languages">Explore without signing in <ArrowRight size={14}/></a>
         </div>
       </section>
