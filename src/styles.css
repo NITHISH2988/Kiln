@@ -1,6 +1,17 @@
 @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@1&family=Space+Grotesk:wght@400;500;600;700&display=swap');
 @import "tailwindcss";
 
+.not-found-page { min-height: 100dvh; display: grid; place-items: center; overflow: hidden; background: #f4eaff; }
+.not-found-artwork { position: relative; width: min(100vw, 1600px); line-height: 0; }
+.not-found-artwork picture,.not-found-artwork img { display: block; width: 100%; height: auto; }
+.not-found-home-link { position: absolute; top: 81.1%; left: 40.2%; width: 19.4%; height: 7.7%; border-radius: 999px; outline-offset: 4px; }
+.not-found-home-link:focus-visible { outline: 3px solid #6742a8; }
+.not-found-home-link .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+@media (max-width: 650px) {
+  .not-found-artwork { width: min(100vw, 1086px); }
+  .not-found-home-link { top: 77.2%; left: 29.8%; width: 39%; height: 6.1%; }
+}
+
 @theme {
   --color-bg: #10110f;
   --color-elevated: #181916;
