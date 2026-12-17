@@ -1,5 +1,12 @@
 {
   "installCommand": "npm install --omit=dev --no-audit --no-fund",
+  "redirects": [
+    {
+      "source": "/lander",
+      "destination": "/",
+      "permanent": true
+    }
+  ],
   "headers": [
     {
       "source": "/workers/language-runner.js",
