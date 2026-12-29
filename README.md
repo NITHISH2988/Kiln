@@ -1,5 +1,7 @@
 # Kiln
 
+[![CI](https://github.com/NITHISH2988/Kiln/actions/workflows/ci.yml/badge.svg)](https://github.com/NITHISH2988/Kiln/actions/workflows/ci.yml)
+
 Kiln is a browser based coding workspace. Pick from 34 language toolchains in
 the current hosted catalog, edit a ready-to-run example, and inspect the
 program output or compiler diagnostics. Rust retains its dedicated Rust
@@ -24,7 +26,12 @@ The development server listens on port 8080. For a production build:
 
 ```sh
 npm run typecheck
+npm test
 npm run build
 ```
 
 Vercel builds use the Nitro Vercel preset in `vite.config.ts`.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
